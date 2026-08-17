@@ -243,6 +243,18 @@ test('places the candidate-theme palette beside the page title', () => {
   assert.match(css, /\.header-top\s*\{[^}]*display:\s*flex/);
 });
 
+test('names the tool theme color picker and stacks the view switch below its title', () => {
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'overrides.css'), 'utf8');
+  assert.match(html, /<title>主题色取色器<\/title>/);
+  assert.match(html, /<h1>主题色取色器<\/h1>/);
+  assert.match(app, /titleRow\.append\(viewToggle\)/);
+  assert.match(css, /\.title-row\s*\{[^}]*flex-direction:\s*column[^}]*align-items:\s*flex-start[^}]*gap:\s*12px/s);
+  assert.match(css, /\.view-toggle\s*\{[^}]*margin-left:\s*0/s);
+});
+
 test('removes the page subtitle and places the contrast note beside the palette title', () => {
   const html = fs.readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
   const app = fs.readFileSync(require('node:path').join(__dirname, '..', 'js', 'app.js'), 'utf8');

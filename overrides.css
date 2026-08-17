@@ -1,6 +1,6 @@
 .phone { height: auto; min-height: 588px; }
 .header-top { display: flex; align-items: flex-start; gap: 24px; }
-.title-row { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+.title-row { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; white-space: nowrap; }
 .palette-note { margin: 0; color: #766d75; font-size: 12px; }
 .palette-title-row { display: flex; align-items: baseline; gap: 9px; margin-bottom: 9px; }
 .header-top .palette-panel { flex: 1 1 860px; margin-left: auto; padding: 0; border: 0; background: transparent; }
@@ -126,7 +126,7 @@ main { max-width: 1500px; }
 @media (max-width: 780px) { .palette-panel #candidate-list { grid-template-columns: repeat(2, minmax(0,1fr)); }.preview-panel .previews{justify-content:flex-start;} .dashboard .controls { grid-template-columns: 1fr; }.dashboard .controls div, .dashboard .controls p { grid-column: auto; } }
 
 /* 展览模式：同一套取色结果的沉浸式浏览界面。 */
-.view-toggle { display: inline-flex; gap: 2px; margin-left: 8px; padding: 3px; border: 1px solid #e5dfe4; border-radius: 9px; background: #fff; }
+.view-toggle { display: inline-flex; gap: 2px; margin-left: 0; padding: 3px; border: 1px solid #e5dfe4; border-radius: 9px; background: #fff; }
 .view-toggle button { border: 0; border-radius: 6px; padding: 5px 8px; background: transparent; color: #756e76; font: 500 11px/16px "PingFang SC", sans-serif; cursor: pointer; }
 .view-toggle button.active { background: #23294B; color: #fff; }
 .gallery-workbench { display: none; box-sizing: border-box; min-height: 100vh; padding: 22px clamp(18px, 4vw, 72px) 28px; background: #23294B; background: color-mix(in srgb, var(--gallery-background, #23294B) 72%, #23294B); color: #fff; transition: background .35s ease; }
