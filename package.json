@@ -1,0 +1,5 @@
+{
+  "name": "series-cover-color-lab",
+  "private": true,
+  "scripts": { "test": "node --test tests/*.test.cjs" }
+}
