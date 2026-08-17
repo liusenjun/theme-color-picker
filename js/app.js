@@ -4,8 +4,9 @@ style.href = 'overrides.css';
 document.head.append(style);
 
 const core = window.SeriesColorCore;
+const drawCopyTemplate = window.SeriesCopyTemplates.createTemplateDeck();
 const ui = {
-  file: document.querySelector('#upload-input'), title: document.querySelector('#title-input'),
+  file: document.querySelector('#upload-input'), title: document.querySelector('#title-input'), author: document.querySelector('#author-input'),
   intro: document.querySelector('#intro-input'), mode: document.querySelector('#comparison-toggle'),
   contrast: document.querySelector('#contrast-standard'), actionStyle: document.querySelector('#action-style'), list: document.querySelector('#candidate-list'),
   previews: document.querySelector('#previews'), status: document.querySelector('#status')
@@ -43,7 +44,7 @@ dashboard.append(controls, workspace);
 candidateSource.style.display = 'none';
 
 ui.file.multiple = true;
-let state = { url: '', aspect: '1:1', palette: [], selected: 0, items: [], activeItem: -1, view: 'lab' };
+let state = { url: '', aspect: '1:1', palette: [], selected: 0, items: [], activeItem: -1, view: 'lab', title:ui.title.value, author:ui.author.value, intro:ui.intro.value };
 const meta = '124 个视频 · 662.2 万播放 · 1 小时前更新';
 const icons = {
   back: '<svg class="glyph" viewBox="20 66 12 21"><path d="M20 76.1719C20 76.4648 20.1055 76.7227 20.3281 76.9453L29.6211 86.0273C29.8203 86.2383 30.0781 86.3438 30.3828 86.3438C30.9922 86.3438 31.4609 85.8867 31.4609 85.2773C31.4609 84.9727 31.332 84.7148 31.1445 84.5156L22.6133 76.1719L31.1445 67.8281C31.332 67.6289 31.4609 67.3594 31.4609 67.0664C31.4609 66.457 30.9922 66 30.3828 66C30.0781 66 29.8203 66.1055 29.6211 66.3047L20.3281 75.3984C20.1055 75.6094 20 75.8789 20 76.1719Z"/></svg>',
@@ -66,8 +67,11 @@ function actionButtons() {
 }
 function card(label, blurVeil, themeVeil = 0, item = state) {
   const c = item.palette[item.selected] || { r: 87, g: 87, b: 87 };
+  const title = item.title || ui.title.value;
+  const author = item.author || ui.author.value;
+  const intro = item.intro || ui.intro.value;
   const previewStyle = `--theme:${core.hex(c)};--veil:${blurVeil};--theme-veil:${themeVeil};--cover:url(${item.url})`;
-  return `<article class="case"><p>${label} · 主题色暗化 ${Math.round(themeVeil * 100)}%</p><div class="phone ${item.aspect === '1:1' ? 'square' : 'wide'}" style="${previewStyle}"><div class="theme-veil"></div><div class="blur-group"><div class="blur-field"></div><div class="shade"></div></div><div class="content">${statusbar()}<div class="nav"><span class="nav-left">${icons.back}</span><span class="nav-right">${icons.search}<span class="dots"><i></i><i></i><i></i></span></span></div><div class="cover"></div><div class="copy"><div class="title-zone"><div class="title">${escape(ui.title.value)}</div></div><div class="author"><i class="avatar"></i>六层楼先生</div><div class="meta">${meta}</div><div class="intro">${escape(ui.intro.value)}</div>${actionButtons()}</div></div></div></article>`;
+  return `<article class="case"><p>${label} · 主题色暗化 ${Math.round(themeVeil * 100)}%</p><div class="phone ${item.aspect === '1:1' ? 'square' : 'wide'}" style="${previewStyle}"><div class="theme-veil"></div><div class="blur-group"><div class="blur-field"></div><div class="shade"></div></div><div class="content">${statusbar()}<div class="nav"><span class="nav-left">${icons.back}</span><span class="nav-right">${icons.search}<span class="dots"><i></i><i></i><i></i></span></span></div><div class="cover"></div><div class="copy"><div class="title-zone"><div class="title">${escape(title)}</div></div><div class="author"><i class="avatar"></i>${escape(author)}</div><div class="meta">${meta}</div><div class="intro">${escape(intro)}</div>${actionButtons()}</div></div></div></article>`;
 }
 function transitionDetail(raw, readability) {
   const source = core.hex(raw);
@@ -127,14 +131,15 @@ function addGalleryItem(file) {
     canvas.getContext('2d').drawImage(img, crop.x, crop.y, crop.width, crop.height, 0, 0, canvas.width, canvas.height);
     const candidates = core.buildCandidates(canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data);
     const palette = candidates.candidates.length ? candidates.candidates : [{ r: 83, g: 83, b: 83, count: 1, role:'main' }];
-    state.items.push({ url, aspect: state.aspect, palette, selected: candidates.defaultIndex >= 0 ? candidates.defaultIndex : 0 });
+    const template = drawCopyTemplate();
+    state.items.push({ url, aspect: state.aspect, palette, selected: candidates.defaultIndex >= 0 ? candidates.defaultIndex : 0, templateId: template.id, title: template.title, author: template.author, intro: template.intro });
     activateGalleryItem(state.items.length - 1);
   };
   img.src = url;
 }
 function saveActiveItem() {
   const item = state.items[state.activeItem];
-  if (item) Object.assign(item, { url:state.url, aspect:state.aspect, palette:state.palette, selected:state.selected });
+  if (item) Object.assign(item, { url:state.url, aspect:state.aspect, palette:state.palette, selected:state.selected, title:state.title, author:state.author, intro:state.intro });
 }
 function activateGalleryItem(index) {
   const item = state.items[index];
@@ -144,6 +149,12 @@ function activateGalleryItem(index) {
   state.aspect = item.aspect;
   state.palette = item.palette;
   state.selected = item.selected;
+  state.title = item.title;
+  state.author = item.author;
+  state.intro = item.intro;
+  ui.title.value = item.title;
+  ui.author.value = item.author;
+  ui.intro.value = item.intro;
   render();
   renderGallery();
 }
@@ -151,7 +162,14 @@ ui.file.onchange = () => {
   [...ui.file.files].forEach(addGalleryItem);
   ui.file.value = '';
 };
-[ui.title, ui.intro, ui.mode, ui.contrast, ui.actionStyle].forEach(x => x.oninput = render);
+[ui.title, ui.author, ui.intro].forEach(input => input.oninput = () => {
+  state.title = ui.title.value;
+  state.author = ui.author.value;
+  state.intro = ui.intro.value;
+  saveActiveItem();
+  render();
+});
+[ui.mode, ui.contrast, ui.actionStyle].forEach(input => input.oninput = render);
 
 const viewToggle = document.createElement('div');
 viewToggle.className = 'view-toggle';

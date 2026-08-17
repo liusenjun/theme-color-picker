@@ -303,6 +303,21 @@ test('provides a separate gallery workbench with persistent multi-image browsing
   assert.match(css, /\.gallery-controls\s*\{[^}]*display:\s*flex[^}]*justify-content:\s*center/s);
 });
 
+test('assigns and persists independent copy templates for every gallery item', () => {
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.match(html, /id="author-input"/);
+  assert.match(app, /SeriesCopyTemplates\.createTemplateDeck\(\)/);
+  assert.match(app, /const template = drawCopyTemplate\(\)/);
+  assert.match(app, /templateId:\s*template\.id/);
+  assert.match(app, /title:\s*template\.title/);
+  assert.match(app, /author:\s*template\.author/);
+  assert.match(app, /intro:\s*template\.intro/);
+  assert.match(app, /ui\.author\.value\s*=\s*item\.author/);
+  assert.match(app, /Object\.assign\(item,[^}]*title:[^}]*author:[^}]*intro:/s);
+});
+
 test('uses a single central preview and a left thumbnail rail in gallery mode', () => {
   const app = fs.readFileSync(require('node:path').join(__dirname, '..', 'js', 'app.js'), 'utf8');
   const css = fs.readFileSync(require('node:path').join(__dirname, '..', 'overrides.css'), 'utf8');
