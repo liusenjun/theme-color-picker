@@ -325,6 +325,8 @@ test('uses a vertical left thumbnail rail in the gallery desktop layout', () => 
   assert.match(css, /\.gallery-rail\s*\{[^}]*flex-direction:\s*column/s);
   assert.match(css, /\.gallery-rail\s*\{[^}]*overflow-y:\s*auto/s);
   assert.match(css, /\.gallery-rail::-webkit-scrollbar\s*\{[^}]*width:\s*4px/s);
+  assert.match(css, /\.gallery-rail\s*\{[^}]*padding:\s*5px 10px 5px 4px/s);
   assert.match(css, /\.gallery-rail::-webkit-scrollbar-thumb\s*\{[^}]*border-radius:\s*999px/s);
+  assert.match(css, /\.gallery-rail::-webkit-scrollbar-thumb\s*\{[^}]*background:\s*#00000047/s);
   assert.match(css, /@media \(max-width: 680px\)[\s\S]*\.gallery-rail\s*\{[^}]*flex-direction:\s*row/s);
 });
