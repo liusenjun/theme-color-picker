@@ -318,10 +318,10 @@ test('uses a single central preview and a left thumbnail rail in gallery mode', 
 test('uses a vertical left thumbnail rail in the gallery desktop layout', () => {
   const app = fs.readFileSync(require('node:path').join(__dirname, '..', 'js', 'app.js'), 'utf8');
   const css = fs.readFileSync(require('node:path').join(__dirname, '..', 'overrides.css'), 'utf8');
-  assert.doesNotMatch(app, /gallery-top[^']*系列封面取色/);
+  assert.match(app, /gallery-top[^']*系列封面取色/);
   assert.match(app, /<span>\$\{index \+ 1\}<\/span>/);
   assert.match(css, /\.gallery-rail\s*\{[^}]*grid-column:\s*1/s);
-  assert.match(css, /\.gallery-rail\s*\{[^}]*grid-row:\s*1\s*\/\s*-1/s);
+  assert.match(css, /\.gallery-rail\s*\{[^}]*grid-row:\s*2\s*\/\s*span 2/s);
   assert.match(css, /\.gallery-rail\s*\{[^}]*flex-direction:\s*column/s);
   assert.match(css, /\.gallery-rail\s*\{[^}]*overflow-y:\s*auto/s);
   assert.match(css, /\.gallery-rail::-webkit-scrollbar\s*\{[^}]*width:\s*4px/s);
