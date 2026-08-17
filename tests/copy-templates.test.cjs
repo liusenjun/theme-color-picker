@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const copy = require('../js/copy-templates.js');
+const { classifyIntro } = copy;
 
 test('provides fifty complete cross-domain copy templates', () => {
   assert.equal(copy.templates.length, 50);
@@ -11,6 +12,14 @@ test('provides fifty complete cross-domain copy templates', () => {
     assert.equal(typeof item.intro, 'string');
     assert.ok(item.title && item.author && item.intro);
   });
+});
+
+test('distributes intros across the three layout bands', () => {
+  const counts = { one: 0, two: 0, overflow: 0 };
+  copy.templates.forEach(template => {
+    counts[classifyIntro(template.intro)] += 1;
+  });
+  assert.deepEqual(counts, { one: 16, two: 18, overflow: 16 });
 });
 
 test('draws without replacement and avoids a boundary repeat after reset', () => {

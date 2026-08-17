@@ -60,6 +60,21 @@ nature-02|四季观察日志|物候记录站|跟随天气与生命的细微变�
     return { id, title, author, intro };
   });
 
+  function introDisplayUnits(value) {
+    return [...value].reduce((total, character) => {
+      if (/\s/.test(character)) return total + 0.5;
+      if (/[\x00-\x7F]/.test(character)) return total + 0.55;
+      return total + 1;
+    }, 0);
+  }
+
+  function classifyIntro(value) {
+    const units = introDisplayUnits(value);
+    if (units <= 25) return 'one';
+    if (units <= 50) return 'two';
+    return 'overflow';
+  }
+
   function createTemplateDeck(random = Math.random) {
     let pool = [];
     let lastId = '';
@@ -72,5 +87,5 @@ nature-02|四季观察日志|物候记录站|跟随天气与生命的细微变�
       return { ...template };
     };
   }
-  return { templates, createTemplateDeck };
+  return { templates, createTemplateDeck, classifyIntro };
 });
