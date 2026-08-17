@@ -294,11 +294,13 @@ test('provides a separate gallery workbench with persistent multi-image browsing
   assert.match(app, /gallery-workbench/);
   assert.match(app, /gallery-swatches/);
   assert.match(app, /gallery-rail/);
+  assert.match(app, /gallery-controls[^']*gallery-back[^']*gallery-upload/);
   assert.match(app, /items:\s*\[\]/);
   assert.match(app, /state\.items\.push/);
   assert.match(app, /ui\.file\.multiple\s*=\s*true/);
   assert.match(css, /\.gallery-workbench\s*\{[^}]*#23294B/s);
   assert.match(css, /\.gallery-swatch\.active\s*\{[^}]*border:\s*2px solid #fff/s);
+  assert.match(css, /\.gallery-controls\s*\{[^}]*display:\s*flex[^}]*justify-content:\s*center/s);
 });
 
 test('uses a single central preview and a left thumbnail rail in gallery mode', () => {
