@@ -240,7 +240,7 @@ test('places the candidate-theme palette beside the page title', () => {
   const css = fs.readFileSync(require('node:path').join(__dirname, '..', 'overrides.css'), 'utf8');
   const app = fs.readFileSync(require('node:path').join(__dirname, '..', 'js', 'app.js'), 'utf8');
   assert.match(app, /headerTop\.append\(titleRow,\s*palettePanel\)/);
-  assert.match(css, /\.header-top\s*\{[^}]*display:\s*flex/);
+  assert.match(css, /\.header-top\s*\{[^}]*display:\s*grid/);
 });
 
 test('names the tool theme color picker and stacks the view switch below its title', () => {
@@ -253,6 +253,14 @@ test('names the tool theme color picker and stacks the view switch below its tit
   assert.match(app, /titleRow\.append\(viewToggle\)/);
   assert.match(css, /\.title-row\s*\{[^}]*flex-direction:\s*column[^}]*align-items:\s*flex-start[^}]*gap:\s*12px/s);
   assert.match(css, /\.view-toggle\s*\{[^}]*margin-left:\s*0/s);
+});
+
+test('aligns the header palette with the right-side preview grid', () => {
+  const css = fs.readFileSync(require('node:path').join(__dirname, '..', 'overrides.css'), 'utf8');
+  assert.match(css, /\.header-top\s*\{[^}]*display:\s*grid[^}]*grid-template-columns:\s*190px minmax\(0,\s*1fr\)[^}]*gap:\s*20px/s);
+  assert.match(css, /\.dashboard\s*\{[^}]*grid-template-columns:\s*190px minmax\(0,\s*1fr\)[^}]*gap:\s*20px/s);
+  assert.match(css, /\.header-top \.palette-panel\s*\{[^}]*min-width:\s*0/s);
+  assert.doesNotMatch(css, /\.header-top \.palette-panel\s*\{[^}]*margin-left:\s*auto/s);
 });
 
 test('removes the page subtitle and places the contrast note beside the palette title', () => {
