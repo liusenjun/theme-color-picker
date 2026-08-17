@@ -369,3 +369,24 @@ test('uses a vertical left thumbnail rail in the gallery desktop layout', () => 
   assert.doesNotMatch(app, /updateGalleryRailFade/);
   assert.match(css, /@media \(max-width: 680px\)[\s\S]*\.gallery-rail\s*\{[^}]*flex-direction:\s*row/s);
 });
+
+test('shows uploaded images in a horizontally scrolling lab thumbnail strip', () => {
+  const path = require('node:path');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'overrides.css'), 'utf8');
+  assert.match(app, /lab-thumbnail-strip/);
+  assert.match(app, /lab-thumbnail-track/);
+  assert.match(app, /function renderLabThumbnails\(\)/);
+  assert.match(app, /state\.items\.map[\s\S]*data-lab-item/);
+  assert.match(app, /data-lab-item[\s\S]*activateGalleryItem/s);
+  assert.match(css, /\.lab-thumbnail-strip\s*\{[^}]*grid-column:\s*2[^}]*min-width:\s*0/s);
+  assert.match(css, /\.lab-thumbnail-track\s*\{[^}]*display:\s*flex[^}]*flex-wrap:\s*nowrap[^}]*overflow-x:\s*auto/s);
+  assert.match(css, /\.lab-thumbnail-item\.active\s*\{[^}]*border:\s*2px solid/s);
+});
+
+test('keeps gallery upload centered while placing the return action bottom-right', () => {
+  const css = fs.readFileSync(require('node:path').join(__dirname, '..', 'overrides.css'), 'utf8');
+  assert.match(css, /\.gallery-workbench\s*\{[^}]*position:\s*relative/s);
+  assert.match(css, /\.gallery-controls\s*\{[^}]*justify-content:\s*center/s);
+  assert.match(css, /\.gallery-back\s*\{[^}]*position:\s*absolute[^}]*right:[^;}]+[^}]*bottom:/s);
+});

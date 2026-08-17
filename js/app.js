@@ -41,6 +41,14 @@ const dashboard = document.createElement('section');
 dashboard.className = 'dashboard';
 document.querySelector('main').append(dashboard);
 dashboard.append(controls, workspace);
+
+const labThumbnailStrip = document.createElement('section');
+labThumbnailStrip.className = 'lab-thumbnail-strip';
+labThumbnailStrip.hidden = true;
+const labThumbnailTrack = document.createElement('div');
+labThumbnailTrack.className = 'lab-thumbnail-track';
+labThumbnailStrip.append(labThumbnailTrack);
+dashboard.append(labThumbnailStrip);
 candidateSource.style.display = 'none';
 
 ui.file.multiple = true;
@@ -157,6 +165,7 @@ function activateGalleryItem(index) {
   ui.intro.value = item.intro;
   render();
   renderGallery();
+  renderLabThumbnails();
 }
 ui.file.onchange = () => {
   [...ui.file.files].forEach(addGalleryItem);
@@ -209,6 +218,16 @@ function renderGallery() {
   galleryRail.innerHTML = state.items.map((item, index) => `<button class="gallery-item ${index === state.activeItem ? 'active' : ''}" data-item="${index}" style="--cover:url(${item.url})"><span>${index + 1}</span></button>`).join('');
   gallerySwatches.querySelectorAll('button').forEach(button => button.onclick = () => { state.selected = +button.dataset.color; saveActiveItem(); render(); renderGallery(); });
   galleryRail.querySelectorAll('button').forEach(button => button.onclick = () => activateGalleryItem(+button.dataset.item));
+}
+
+function renderLabThumbnails() {
+  labThumbnailStrip.hidden = state.items.length === 0;
+  labThumbnailTrack.innerHTML = state.items.map((item, index) =>
+    `<button class="lab-thumbnail-item ${index === state.activeItem ? 'active' : ''}" type="button" data-lab-item="${index}" style="--cover:url('${item.url}')"><span>${index + 1}</span></button>`
+  ).join('');
+  labThumbnailTrack.querySelectorAll('[data-lab-item]').forEach((button) => {
+    button.onclick = () => activateGalleryItem(Number(button.dataset.labItem));
+  });
 }
 viewToggle.querySelectorAll('button').forEach(button => button.onclick = () => setView(button.dataset.view));
 galleryWorkbench.querySelectorAll('.gallery-empty, .gallery-upload').forEach(button => button.onclick = () => ui.file.click());
