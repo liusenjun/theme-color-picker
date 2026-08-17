@@ -318,7 +318,7 @@ test('uses a single central preview and a left thumbnail rail in gallery mode', 
 test('uses a vertical left thumbnail rail in the gallery desktop layout', () => {
   const app = fs.readFileSync(require('node:path').join(__dirname, '..', 'js', 'app.js'), 'utf8');
   const css = fs.readFileSync(require('node:path').join(__dirname, '..', 'overrides.css'), 'utf8');
-  assert.match(app, /gallery-top[^']*系列封面取色/);
+  assert.doesNotMatch(app, /gallery-top[^']*系列封面取色/);
   assert.match(app, /<span>\$\{index \+ 1\}<\/span>/);
   assert.match(app, /gallery-rail-shell/);
   assert.match(css, /\.gallery-rail-shell\s*\{[^}]*grid-column:\s*1/s);
