@@ -165,6 +165,12 @@ const galleryPreview = galleryWorkbench.querySelector('.gallery-preview');
 const gallerySwatches = galleryWorkbench.querySelector('.gallery-swatches');
 const galleryRail = galleryWorkbench.querySelector('.gallery-rail');
 const galleryEmpty = galleryWorkbench.querySelector('.gallery-empty');
+
+function updateGalleryRailFade() {
+  const maximum = Math.max(0, galleryRail.scrollHeight - galleryRail.clientHeight);
+  galleryRail.classList.toggle('is-at-start', galleryRail.scrollTop <= 1);
+  galleryRail.classList.toggle('is-at-end', galleryRail.scrollTop >= maximum - 1);
+}
 function setView(view) {
   state.view = view;
   document.body.classList.toggle('is-gallery-view', view === 'gallery');
@@ -191,8 +197,10 @@ function renderGallery() {
   galleryRail.innerHTML = state.items.map((item, index) => `<button class="gallery-item ${index === state.activeItem ? 'active' : ''}" data-item="${index}" style="--cover:url(${item.url})"><span>${index + 1}</span></button>`).join('');
   gallerySwatches.querySelectorAll('button').forEach(button => button.onclick = () => { state.selected = +button.dataset.color; saveActiveItem(); render(); renderGallery(); });
   galleryRail.querySelectorAll('button').forEach(button => button.onclick = () => activateGalleryItem(+button.dataset.item));
+  requestAnimationFrame(updateGalleryRailFade);
 }
 viewToggle.querySelectorAll('button').forEach(button => button.onclick = () => setView(button.dataset.view));
 galleryWorkbench.querySelectorAll('.gallery-empty, .gallery-upload').forEach(button => button.onclick = () => ui.file.click());
 galleryWorkbench.querySelector('.gallery-back').onclick = () => setView('lab');
+galleryRail.addEventListener('scroll', updateGalleryRailFade, { passive: true });
 window.addEventListener('resize', renderGallery);
